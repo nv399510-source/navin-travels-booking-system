@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Navin Travels</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a class="brand" href="index.html">Navin Travels</a>
+      <div class="actions">
+        <a class="button" href="dashboard.html">Dashboard</a>
+        <button id="logout-button" class="button button-danger">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="section container">
+    <div class="section-header">
+      <h2>Admin Dashboard</h2>
+      <p>Monitor customers, bookings and export customer records.</p>
+    </div>
+
+    <div id="admin-message" class="card" style="margin-bottom:1.5rem;"></div>
+
+    <div class="grid services">
+      <div class="service-item">
+        <h4>Total Customers</h4>
+        <p id="total-customers">0</p>
+      </div>
+      <div class="service-item">
+        <h4>Total Bookings</h4>
+        <p id="total-bookings">0</p>
+      </div>
+      <div class="service-item">
+        <h4>Recent Registrations</h4>
+        <ul id="recent-registrations" style="margin-top:1rem; color:var(--text-muted);"></ul>
+      </div>
+    </div>
+
+    <div class="section-light" style="margin-top:2rem; padding:2rem; border-radius:28px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; margin-bottom:1rem;">
+        <div>
+          <h3>Customer Records</h3>
+          <p style="color:var(--text-muted);">Search, manage, and export your customer database.</p>
+        </div>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <input id="customer-search" type="search" placeholder="Search customers" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); color:var(--text); border-radius:18px; padding:0.85rem;" />
+          <button id="export-customers" class="button button-sm">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table id="customer-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>From</th>
+              <th>To</th>
+              <th>Registered</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container"></div>
+  <div id="spinner"><div class="loader"></div></div>
+  <script type="module" src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signup | Navin Travels</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a class="brand" href="index.html">Navin Travels</a>
+      <div class="actions">
+        <a class="button guest-only" href="login.html">Login</a>
+        <a class="button guest-only" href="index.html">Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="section container">
+    <div class="form-card" style="max-width: 620px; margin: 0 auto;">
+      <h2>Create your account</h2>
+      <p>Register as a customer and start booking bus tickets instantly.</p>
+      <form id="signup-form">
+        <div class="form-field"><label for="fullName">Full Name</label><input id="fullName" name="fullName" type="text" required /></div>
+        <div class="form-field"><label for="email">Email Address</label><input id="email" name="email" type="email" required /></div>
+        <div class="form-field"><label for="password">Password</label><input id="password" name="password" type="password" required minlength="6" /></div>
+        <button class="button" type="submit">Signup</button>
+      </form>
+      <p style="margin-top:1rem; color:var(--text-muted);">Already have an account? <a href="login.html" style="color:var(--secondary);">Login here</a></p>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container"></div>
+  <div id="spinner"><div class="loader"></div></div>
+  <script type="module" src="js/script.js"></script>
+</body>
+</html>

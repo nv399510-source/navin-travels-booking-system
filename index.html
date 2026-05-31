@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navin Travels | Bus Booking App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a class="brand" href="index.html">Navin Travels</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="actions">
+        <button id="theme-toggle" class="button button-sm">Dark Mode</button>
+        <a class="button guest-only" href="login.html">Login</a>
+        <a class="button guest-only" href="signup.html">Signup</a>
+        <a class="button auth-required" href="dashboard.html" style="display:none;">Dashboard</a>
+        <button id="logout-button" class="button auth-required button-danger" style="display:none;">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero container">
+    <div class="hero-copy">
+      <span>Travel with confidence</span>
+      <h1>Navin Travels — Premium bus journeys for every destination.</h1>
+      <p>Book bus tickets, manage customer data, and track bookings with a polished, responsive application built on Firebase and Express.</p>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;">
+        <a class="button" href="signup.html">Create account</a>
+        <a class="button button-sm" href="#customer-registration">Register Journey</a>
+      </div>
+    </div>
+    <div class="hero-visual"></div>
+  </header>
+
+  <section id="about" class="section container section-light">
+    <div class="section-header">
+      <h2>About Navin Travels</h2>
+      <p>Modern bus ticket booking with real-time booking management and a premium glassmorphism design.</p>
+    </div>
+    <div class="grid services">
+      <div class="card">
+        <h3>Smart reservations</h3>
+        <p>Collect passenger details and travel plans using intuitive forms and admin-friendly dashboards.</p>
+      </div>
+      <div class="card">
+        <h3>Secure authentication</h3>
+        <p>Email signup, login, password reset, session persistence, and admin access using Firebase auth.</p>
+      </div>
+      <div class="card">
+        <h3>Managed backend</h3>
+        <p>Express API with Firebase Admin for secure Firestore operations, validation, sanitization, and rate limiting.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section container">
+    <div class="section-header">
+      <h2>Services</h2>
+      <p>Everything needed to run a bus ticket booking business in one modern app.</p>
+    </div>
+    <div class="grid services">
+      <div class="service-item">
+        <h4>Customer Registration</h4>
+        <p>Collect full passenger details with travel date, locations, seat count, and contact information.</p>
+      </div>
+      <div class="service-item">
+        <h4>Booking Management</h4>
+        <p>Create bookings, view history, and confirm tickets with live backend data syncing.</p>
+      </div>
+      <div class="service-item">
+        <h4>Admin Dashboard</h4>
+        <p>Review total customers, total bookings, recent registrations, search records, and export customer data.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="destinations" class="section container section-light">
+    <div class="section-header">
+      <h2>Popular Destinations</h2>
+      <p>Explore travel routes and plan the next journey for your customers.</p>
+    </div>
+    <div class="grid destinations">
+      <div class="destination-item">
+        <h4>Chennai</h4>
+        <p>Comfortable travel packages with flexible schedules and premium seating.</p>
+      </div>
+      <div class="destination-item">
+        <h4>Bengaluru</h4>
+        <p>Fully managed routes with secure ticketing and support for group bookings.</p>
+      </div>
+      <div class="destination-item">
+        <h4>Coimbatore</h4>
+        <p>Seamless customer experience for every trip along well-planned highway routes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="customer-registration" class="section container">
+    <div class="section-header">
+      <h2>Customer Registration Form</h2>
+      <p>Register a new passenger and submit booking details to the secure backend.</p>
+    </div>
+    <div class="form-card">
+      <form id="customer-registration-form">
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;">
+          <div class="form-field"><label for="fullName">Full Name</label><input id="fullName" name="fullName" type="text" required /></div>
+          <div class="form-field"><label for="email">Email Address</label><input id="email" name="email" type="email" required /></div>
+          <div class="form-field"><label for="phone">Phone Number</label><input id="phone" name="phone" type="tel" required /></div>
+          <div class="form-field"><label for="fromLocation">From Location</label><input id="fromLocation" name="fromLocation" type="text" required /></div>
+          <div class="form-field"><label for="toLocation">To Location</label><input id="toLocation" name="toLocation" type="text" required /></div>
+          <div class="form-field"><label for="travelDate">Travel Date</label><input id="travelDate" name="travelDate" type="date" required /></div>
+          <div class="form-field"><label for="seats">Number of Seats</label><input id="seats" name="seats" type="number" min="1" value="1" required /></div>
+          <div class="form-field"><label for="gender">Gender</label><select id="gender" name="gender"><option>Male</option><option>Female</option><option>Prefer not to say</option></select></div>
+          <div class="form-field" style="grid-column: 1 / -1;"><label for="address">Address</label><textarea id="address" name="address" placeholder="Enter address details"></textarea></div>
+        </div>
+        <button class="button" type="submit">Submit Registration</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact" class="section container section-light">
+    <div class="section-header">
+      <h2>Contact</h2>
+      <p>Reach out to Navin Travels for support, partnership, or booking assistance.</p>
+    </div>
+    <div class="grid contact-grid">
+      <div class="card">
+        <h3>Contact Information</h3>
+        <p><strong>Business:</strong> Navin Travels</p>
+        <p><strong>Phone:</strong> 9345055451</p>
+        <p><strong>Email:</strong> nv399510@gmail.com</p>
+      </div>
+      <div class="form-card">
+        <h3>Send a message</h3>
+        <form>
+          <div class="form-field"><label for="contact-name">Name</label><input id="contact-name" type="text" /></div>
+          <div class="form-field"><label for="contact-email">Email</label><input id="contact-email" type="email" /></div>
+          <div class="form-field"><label for="contact-message">Message</label><textarea id="contact-message"></textarea></div>
+          <button class="button" type="button" onclick="showToast('Contact form is ready for deployment', 'success')">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer container">
+    <p>© 2026 Navin Travels. Built with Firebase, Express, and modern responsive design.</p>
+  </footer>
+
+  <div id="toast-container" class="toast-container"></div>
+  <div id="spinner"><div class="loader"></div></div>
+  <script type="module" src="js/script.js"></script>
+</body>
+</html>
